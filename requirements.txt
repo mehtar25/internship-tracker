@@ -1,0 +1,4 @@
+starlette>=0.37
+uvicorn>=0.29
+pydantic>=2.6
+pytest>=8

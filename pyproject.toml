@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "internship-tracker"
+version = "1.0.0"
+description = "Full-stack internship application tracker: Starlette REST API, SQLite, Pydantic and a vanilla JS dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rahil Mehta" }]
+dependencies = ["starlette>=0.37", "uvicorn>=0.29", "pydantic>=2.6"]
+
+[project.scripts]
+internship-tracker = "tracker.__main__:main"
+
+[tool.setuptools]
+packages = ["tracker"]
+
+[tool.setuptools.package-data]
+tracker = ["static/*"]

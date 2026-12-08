@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231f3a66%27/%3E%3Cpath d=%27M16 6l9 10-9 10-9-10z%27 fill=%27%237fe0d7%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>Internship Tracker</h1>
+        <p class="sub">Spring/Summer 2027 search</p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn ghost" href="/api/export.csv" download>Export CSV</a>
+      <button class="btn primary" id="add-btn" type="button">+ Add application</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" aria-label="Summary">
+      <div class="kpi"><span class="kpi-label">Applications sent</span><span class="kpi-value" id="kpi-submitted">0</span><span class="kpi-note" id="kpi-week"></span></div>
+      <div class="kpi"><span class="kpi-label">Response rate</span><span class="kpi-value" id="kpi-response">0%</span><span class="kpi-note">heard back at all</span></div>
+      <div class="kpi"><span class="kpi-label">Interview rate</span><span class="kpi-value" id="kpi-interview">0%</span><span class="kpi-note">of applications sent</span></div>
+      <div class="kpi accent"><span class="kpi-label">Offers</span><span class="kpi-value" id="kpi-offers">0</span><span class="kpi-note" id="kpi-wishlist"></span></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Pipeline</h2>
+        <div id="pipeline" class="pipeline" role="list"></div>
+      </div>
+      <div class="card">
+        <h2>Due in the next 14 days</h2>
+        <ul id="deadlines" class="deadlines"></ul>
+      </div>
+      <div class="card">
+        <h2>Applications per week</h2>
+        <div id="weekly" class="bars" aria-label="Applications per week"></div>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search company, role, location, notes…" aria-label="Search">
+        <select id="filter-status" aria-label="Filter by status"><option value="">All statuses</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="updated">Recently updated</option>
+          <option value="applied">Date applied</option>
+          <option value="deadline">Deadline</option>
+          <option value="company">Company A–Z</option>
+        </select>
+        <label class="check"><input type="checkbox" id="active-only"> Active only</label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Source</th><th>Applied</th><th>Deadline</th><th>Status</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden>No applications yet. Click <b>+ Add application</b> to start.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog" novalidate>
+      <h2 id="dialog-title">Add application</h2>
+      <div class="form-grid">
+        <label>Company*<input name="company" required maxlength="120"></label>
+        <label>Role*<input name="role" required maxlength="160"></label>
+        <label>Location<input name="location" maxlength="120" placeholder="Edmonton, AB"></label>
+        <label>Posting URL<input name="url" type="url" placeholder="https://"></label>
+        <label>Source<select name="source"></select></label>
+        <label>Status<select name="status"></select></label>
+        <label>Date applied<input name="applied_on" type="date"></label>
+        <label>Deadline<input name="deadline" type="date"></label>
+        <label class="wide">Contact<input name="contact" maxlength="160" placeholder="Recruiter name or email"></label>
+        <label class="wide">Notes<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+      </div>
+      <div id="history" class="history" hidden></div>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" id="delete-btn" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn primary" id="save-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
